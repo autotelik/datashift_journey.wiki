@@ -15,3 +15,16 @@ DatashiftJourney::Configuration.configure do |config|
   config.partial_location = "flood_risk_engine/enrollments/steps"
 end
 ```
+
+Define the Journey - best practice ??? in initializer or decorator ?
+
+
+Mount the engine in your config/routes.rb file
+
+```ruby
+Rails.application.routes.draw do
+ ...
+  mount DatashiftJourney::Engine => "/dj"
+...
+end
+```
