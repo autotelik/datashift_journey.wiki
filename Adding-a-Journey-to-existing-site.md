@@ -28,3 +28,12 @@ Rails.application.routes.draw do
 ...
 end
 ```
+
+Ensure your model has a state column
+
+
+Create a start point or page
+
+```ruby
+<%= link_to 'Start now', datashift_journey.new_journey_plan_path %>
+```
