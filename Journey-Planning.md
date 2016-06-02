@@ -1,7 +1,7 @@
 ## Walkthroughs
 
 Add the gems into your Gemfile
-
+```ruby
 gem "copy_kit",
     git: "https://github.com/EnvironmentAgency/copykit",
     branch: "master"
@@ -9,8 +9,9 @@ gem "copy_kit",
 gem "datashift_journey",
     git: "https://github.com/autotelik/datashift_journey",
     branch: "master"
+```
 
-Work out what you want
+Spend some time, working out what you want in terms of directory structure, modules and model 
 
      e.g top level module called FloodJourney
 
