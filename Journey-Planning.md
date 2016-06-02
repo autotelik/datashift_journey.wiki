@@ -1,11 +1,16 @@
 ## Walkthroughs
 
-We'll now walk thorough the complete process for a new site dealing with a Cycle Licence.
+We'll now walk thorough the complete process for converting a node prototype, 
+and then configuring the journey, for a new site dealing with a Cycle Licence.
 
 Users will register via the site for a new cycle licence. To register we need to collect 
 data from the user, over a number of pages.
 
-Add the gems into your Gemfile
+This guide assumes a Rails app is already in place, with a basic model for collecting the data,
+called `Registration'
+
+First, add these 2 gems into your Gemfile
+
 ```ruby
 gem "copy_kit",
     git: "https://github.com/EnvironmentAgency/copykit",
