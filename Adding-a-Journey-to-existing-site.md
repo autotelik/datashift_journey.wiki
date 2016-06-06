@@ -60,6 +60,18 @@ Create a start point or page
 <%= link_to 'Start now', datashift_journey.new_journey_plan_path %>
 ```
 
+## Configuration
+
+You can configure many aspscts via s tandard Rails style configuraiton block
+
+```ruby
+DatashiftJourney::Configuration.configure do |config|
+  config.state_module_name = "Steps"
+  config.forms_module_name = "FloodRiskEngine::Steps"
+  config.partial_location = "flood_risk_engine/enrollments/steps"
+  config.use_null_form_when_no_form = true
+end
+```
 
 ### Forms and Partials
 
@@ -81,6 +93,14 @@ Alternatively, specify a list of states for which a NullForm should be used
 ```ruby
 DatashiftJourney::Configuration.configure do |config|
   config.null_form_list = [:some_state, :another_null_state]
+end
+```
+
+If your forms are name spaced you can tell where datashift to look via the module name
+
+```ruby
+DatashiftJourney::Configuration.configure do |config|
+  config.forms_module_name = "FloodRiskEngine::Steps"
 end
 ```
 
