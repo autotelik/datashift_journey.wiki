@@ -8,14 +8,6 @@ Set the model :
 DatashiftJourney.journey_plan_class = "FloodRiskEngine::Enrollment"
 ```
 
-Set the location of the partials
-
-```ruby
-DatashiftJourney::Configuration.configure do |config|
-  config.partial_location = "flood_risk_engine/enrollments/steps"
-end
-```
-
 Define the Journey - best practice ??? in initializer or decorator ?
 
 Initializer `config/initializers/journey_planner.rb`
@@ -26,7 +18,7 @@ DatashiftJourney::Journey::MachineBuilder.build(initial: :add_exemptions) do
   sequence [:add_exemptions, :check_exemptions,  :grid_reference]
 
   split_on_equality( :user_type,
-                     "payment_card",    # Create helper method on Checkout to return card type from Payment
+                     "org_type",    # method on Enrollment to return  type from Organisation
                      [:local_authority, :limited_company],
                      ['local_authority', 'limited_company'])
 
@@ -66,4 +58,32 @@ Create a start point or page
 
 ```ruby
 <%= link_to 'Start now', datashift_journey.new_journey_plan_path %>
+```
+
+
+### Forms and Partials
+
+The controller expects to find a one to one mapping between a state and an associated form and partial
+
+So for example, for the state add_exemptions, we expect to use a form called `AddExemptionsForm`
+
+Sometimes no Form is required to support the view, in which case you can either globally set the systenm to 
+ALWAYS use 'DatashiftJourney::NullForm'  when no associated form found.
+
+```
+Configuration.use_null_form_when_no_form = true
+```
+
+Alternatively, specify a list of states for which a NullForm should be used
+
+```
+Configuration.null_form_list = [:some_state, :another_null_state]
+
+
+Set the location of the partials, expected one per form/state
+
+```ruby
+DatashiftJourney::Configuration.configure do |config|
+  config.partial_location = "flood_risk_engine/enrollments/steps"
+end
 ```
