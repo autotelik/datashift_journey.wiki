@@ -8,7 +8,15 @@ Set the model :
 DatashiftJourney.journey_plan_class = "FloodRiskEngine::Enrollment"
 ```
 
-Define the Journey - best practice ??? in initializer or decorator ?
+### Define the Journey
+
+The journey is defined using a state machine. You have full access to code transitions and events as normal, but also have access to some high level helpers, to define sequences of states, that represent the possible paths through your site. These helpers automatically generate back and next transitions, which allow the controller to manage the implementation of the user journey for you.
+
+The simplest journey would be a simple linear sequence of states.
+
+Complex branching is possible, and a user's answers can be used to drive which path they visit.
+
+Branches can be recombined later.
 
 Initializer `config/initializers/journey_planner.rb`
 
@@ -41,7 +49,7 @@ DatashiftJourney::Journey::MachineBuilder.build(initial: :add_exemptions) do
 end
 ```
 
-Mount the engine in your config/routes.rb file
+* Mount the engine in your config/routes.rb file
 
 ```ruby
 Rails.application.routes.draw do
@@ -51,10 +59,11 @@ Rails.application.routes.draw do
 end
 ```
 
-Ensure your model has a state column
+* Ensure your model has a state column
 
+Migration
 
-Create a start point or page
+* Create a start point or page
 
 ```ruby
 <%= link_to 'Start now', datashift_journey.new_journey_plan_path %>
