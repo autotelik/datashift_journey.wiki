@@ -70,15 +70,15 @@ So for example, for the state add_exemptions, we expect to use a form called `Ad
 Sometimes no Form is required to support the view, in which case you can either globally set the systenm to 
 ALWAYS use 'DatashiftJourney::NullForm'  when no associated form found.
 
-```
+```ruby
 Configuration.use_null_form_when_no_form = true
 ```
 
 Alternatively, specify a list of states for which a NullForm should be used
 
-```
+```ruby
 Configuration.null_form_list = [:some_state, :another_null_state]
-
+```
 
 Set the location of the partials, expected one per form/state
 
