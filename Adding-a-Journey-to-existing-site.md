@@ -62,14 +62,10 @@ Create a start point or page
 
 ## Configuration
 
-You can configure many aspscts via s tandard Rails style configuraiton block
+You can configure many aspects via standard Rails style configuration block
 
 ```ruby
 DatashiftJourney::Configuration.configure do |config|
-  config.state_module_name = "Steps"
-  config.forms_module_name = "FloodRiskEngine::Steps"
-  config.partial_location = "flood_risk_engine/enrollments/steps"
-  config.use_null_form_when_no_form = true
 end
 ```
 
@@ -101,6 +97,16 @@ If your forms are name spaced you can tell where datashift to look via the modul
 ```ruby
 DatashiftJourney::Configuration.configure do |config|
   config.forms_module_name = "FloodRiskEngine::Steps"
+end
+```
+
+Align underlying model
+
+In : `app/decorators/forms/base_form_decorator.rb`
+
+```ruby
+DatashiftJourney::BaseForm .class_eval do
+    alias :journey_plan :enrollment
 end
 ```
 
